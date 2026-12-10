@@ -2,6 +2,10 @@ import { ImageResponse } from "next/og";
 import { Logo } from "@/components/Logo";
 import { site } from "@/lib/site";
 
+// Required by `output: "export"`: rendered once, at build time. The file has
+// no extension, so public/_headers gives it its image/png type.
+export const dynamic = "force-static";
+
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 

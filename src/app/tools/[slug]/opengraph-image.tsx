@@ -3,6 +3,10 @@ import { site } from "@/lib/site";
 import { getCategory } from "@/tools/categories";
 import { getTool, tools } from "@/tools/registry";
 
+// Required by `output: "export"`: rendered once, at build time. The file has
+// no extension, so public/_headers gives it its image/png type.
+export const dynamic = "force-static";
+
 export const alt = `Free online tool on ${site.name}`;
 export const size = ogSize;
 export const contentType = "image/png";

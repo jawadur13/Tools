@@ -21,4 +21,14 @@ Shared building blocks: `FileDrop`, `FileList` and `CopyButton` in `src/componen
 
 ## Deploying
 
-Import the repo in Vercel, then add `tools.jawadurrafid.com` as a domain (CNAME → `cname.vercel-dns.com`).
+The site is a static export (`output: "export"`): every tool and category page is prerendered into `out/` at build time, with no server code.
+
+It is hosted on Cloudflare as Worker static assets — the `jawadurrafid-tools` Worker in [`wrangler.jsonc`](wrangler.jsonc), served at `tools.jawadurrafid.com`.
+
+```bash
+npx wrangler login   # once
+npm run preview      # build, then serve out/ locally the way Cloudflare does
+npm run deploy       # build, then upload out/
+```
+
+Unknown tool or category slugs get `404.html` with a real 404 status. [`public/_headers`](public/_headers) gives the extension-less generated images (Open Graph cards, Apple icon) their `image/png` type.
