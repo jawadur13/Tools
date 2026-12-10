@@ -11,8 +11,7 @@
     "not_found_handling": "404-page",
     // /tools/word-counter serves out/tools/word-counter.html.
     "html_handling": "auto-trailing-slash"
-  }
+  },
 
-  // The custom domain (tools.jawadurrafid.com) is added at cutover, once the
-  // old DNS record that points at Vercel is removed.
+  "routes": [{ "pattern": "tools.jawadurrafid.com", "custom_domain": true }]
 }
