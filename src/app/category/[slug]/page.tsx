@@ -14,11 +14,27 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/category/[slug]">): Promise<Metadata> {
   const category = getCategory((await params).slug);
   if (!category) return {};
+  const title = `Free Online ${category.name}`;
+  const description = describe(category.description, getToolsByCategory(category.slug).map((t) => t.name));
+  const url = `/category/${category.slug}`;
   return {
-    title: `Free Online ${category.name}`,
-    description: category.description,
-    alternates: { canonical: `/category/${category.slug}` },
+    title,
+    description,
+    alternates: { canonical: url },
+    // A page that sets its own share text loses the generated card, so name it.
+    openGraph: { title, description, url, images: ["/opengraph-image"] },
   };
+}
+
+/** The category line plus as many tool names as search results have room for. */
+function describe(intro: string, names: string[]): string {
+  const listed: string[] = [];
+  for (const name of names) {
+    if (`${intro} Includes ${[...listed, name].join(", ")} and more.`.length > 155) break;
+    listed.push(name);
+  }
+  const more = listed.length < names.length ? " and more" : "";
+  return `${intro} Includes ${listed.join(", ")}${more}.`;
 }
 
 export default async function CategoryPage({ params }: PageProps<"/category/[slug]">) {
@@ -49,7 +65,7 @@ export default async function CategoryPage({ params }: PageProps<"/category/[slu
             <CategoryIcon slug={category.slug} className="size-8" />
           </span>
           <div>
-            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Free online {category.name.toLowerCase()}</h1>
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Free online {category.name.toLowerCase().replace("pdf", "PDF")}</h1>
             <p className="mt-2 max-w-2xl text-lg text-muted">
               {category.description} {list.length} tools, all free and private.
             </p>

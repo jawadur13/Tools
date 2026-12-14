@@ -1,9 +1,12 @@
+import type { Metadata } from "next";
 import { CircleCheck, Lock, MousePointerClick, Upload, Zap } from "lucide-react";
 import { ToolBrowser } from "@/components/ToolBrowser";
 import { toSummary } from "@/lib/search";
 import { site } from "@/lib/site";
 import { categories } from "@/tools/categories";
 import { getTool, getToolsByCategory, tools } from "@/tools/registry";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Hand-picked for the spotlight: the jobs people search for most.
 const spotlight = ["image-compressor", "merge-pdf", "qr-code-generator", "pdf-to-jpg", "password-generator", "image-resizer"];
